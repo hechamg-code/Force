@@ -1,0 +1,21 @@
+{
+  "name": "منصة الفيزياء التفاعلية — مدرسة المعارف حلقة ثالثة بنين",
+  "short_name": "فيزياء المعارف 12",
+  "description": "منصة تعليمية تفاعلية لطلاب الصف الثاني عشر عام في الإمارات — وحدة دوائر التوالي والتوازي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#070d1a",
+  "background_color": "#070d1a",
+  "icons": [
+    {
+      "src": "assets/school-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
