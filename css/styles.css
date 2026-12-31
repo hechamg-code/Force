@@ -267,6 +267,7 @@ a, label, .term-card {
   align-items: center;
   gap: 0.65rem;
   justify-content: flex-end;
+  flex-wrap: wrap;
 }
 
 .visitor-chip {
