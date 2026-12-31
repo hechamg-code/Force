@@ -1,0 +1,270 @@
+/* =========================================================
+   بالميثاق نبلغ الآفاق — شعار ثلاثي الأبعاد هولوغرافي
+   3D Holographic Motto Crest (CSS preserve-3d + tilt)
+   ========================================================= */
+
+.holo-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  perspective: 900px;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+  padding: 4px;
+  touch-action: pan-y;
+}
+
+.holo-card {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --glow-x: 50%;
+  --glow-y: 50%;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.45rem;
+  border-radius: 16px;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform 0.16s ease-out, box-shadow 0.3s ease;
+  background:
+    radial-gradient(circle at var(--glow-x) var(--glow-y), rgba(0, 229, 255, 0.28), transparent 62%),
+    linear-gradient(125deg,
+      rgba(212, 168, 83, 0.22) 0%,
+      rgba(0, 229, 255, 0.18) 32%,
+      rgba(16, 185, 129, 0.2) 64%,
+      rgba(139, 92, 246, 0.22) 100%);
+  border: 1px solid rgba(242, 210, 139, 0.55);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.35),
+    0 0 24px rgba(0, 229, 255, 0.22),
+    0 0 42px rgba(212, 168, 83, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(0, 229, 255, 0.3);
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  max-width: 100%;
+  animation: holoFloat 5.2s ease-in-out infinite;
+}
+
+.holo-card::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(0, 229, 255, 0.35) 45deg,
+    rgba(242, 210, 139, 0.45) 90deg,
+    rgba(16, 185, 129, 0.3) 135deg,
+    rgba(168, 85, 247, 0.3) 180deg,
+    transparent 240deg
+  );
+  animation: holoPrismSpin 8s linear infinite;
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.holo-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(
+      110deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.42) 48%,
+      rgba(0, 229, 255, 0.25) 52%,
+      transparent 80%
+    );
+  background-size: 100% 100%, 240% 100%;
+  animation: holoScanSweep 4.4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: screen;
+}
+
+.holo-inner-frame {
+  position: relative;
+  z-index: 1;
+  transform-style: preserve-3d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0.15rem 0.4rem;
+  border-radius: 11px;
+  background: rgba(7, 13, 26, 0.58);
+  box-shadow: inset 0 0 14px rgba(0, 229, 255, 0.16);
+}
+
+[data-theme="light"] .holo-inner-frame {
+  background: rgba(15, 25, 46, 0.86);
+}
+
+.holo-text-3d {
+  position: relative;
+  display: inline-block;
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.05rem, 1.85vw, 1.48rem);
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transform: translateZ(26px);
+  color: transparent;
+  background: linear-gradient(
+    90deg,
+    #f2d28b 0%,
+    #00e5ff 26%,
+    #ffffff 48%,
+    #34d399 72%,
+    #f2d28b 100%
+  );
+  background-size: 260% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: holoShimmer 4.5s linear infinite;
+  filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.55));
+}
+
+.holo-layer {
+  position: absolute;
+  inset: 0;
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.05rem, 1.85vw, 1.48rem);
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.holo-layer-1 {
+  color: rgba(0, 229, 255, 0.55);
+  transform: translateZ(14px) translate(0px, 1px);
+}
+
+.holo-layer-2 {
+  color: rgba(212, 168, 83, 0.52);
+  transform: translateZ(6px) translate(0px, 2.5px);
+}
+
+.holo-layer-3 {
+  color: rgba(16, 185, 129, 0.4);
+  transform: translateZ(-2px) translate(0px, 4px);
+}
+
+.holo-text-wrap {
+  position: relative;
+  display: inline-block;
+  transform-style: preserve-3d;
+}
+
+.holo-subline {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #f2d28b;
+  letter-spacing: 0.06em;
+  opacity: 0.92;
+  transform: translateZ(14px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.holo-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00e5ff;
+  box-shadow: 0 0 10px #00e5ff, 0 0 18px #34d399;
+  animation: holoPulse 1.9s ease-in-out infinite;
+}
+
+/* Hologram projector base beam underneath */
+.holo-beam {
+  position: absolute;
+  bottom: -6px;
+  left: 12%;
+  right: 12%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #00e5ff, #f2d28b, #10b981, transparent);
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.8), 0 0 28px rgba(212, 168, 83, 0.45);
+  animation: holoPulse 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes holoShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 260% 50%; }
+}
+
+@keyframes holoPrismSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes holoScanSweep {
+  0% { background-position: 0 0, -140% 0; }
+  50% { background-position: 0 0, 140% 0; }
+  100% { background-position: 0 0, 240% 0; }
+}
+
+@keyframes holoFloat {
+  0%, 100% { transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(0px); }
+  50% { transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-3px); }
+}
+
+@keyframes holoPulse {
+  0%, 100% { opacity: 0.65; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .holo-card,
+  .holo-card::before,
+  .holo-card::after,
+  .holo-text-3d,
+  .holo-dot,
+  .holo-beam {
+    animation: none;
+  }
+}
+
+/* Hero mini hologram badge */
+.holo-stage--compact .holo-card {
+  padding: 0.4rem 1.05rem;
+}
+
+.holo-stage--compact .holo-text-3d,
+.holo-stage--compact .holo-layer {
+  font-size: clamp(0.95rem, 1.5vw, 1.25rem);
+}
+
+@media (max-width: 480px) {
+  .holo-card {
+    padding: 0.44rem 0.95rem;
+    border-radius: 13px;
+  }
+  .holo-text-3d,
+  .holo-layer {
+    font-size: clamp(0.98rem, 4.8vw, 1.22rem);
+  }
+}

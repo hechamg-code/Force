@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#070d1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="فيزياء المعارف 12">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" href="assets/school-logo.jpg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>منصة الفيزياء التفاعلية | دوائر التوالي والتوازي — مدرسة المعارف حلقة ثالثة بنين</title>
+  <meta name="description" content="منصة تعليمية تفاعلية لطلاب الصف الثاني عشر عام في دولة الإمارات العربية المتحدة — وحدة دوائر التوالي والتوازي، مدرسة المعارف حلقة ثالثة بنين، إشراف أ. هشام غنوم ومديرة المدرسة أ. نوال غريب.">
+
+  <!-- سياسة أمان المحتوى (CSP) لحماية المنصة ومنع حقن السكربتات -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data: blob:; connect-src 'self' https://api.counterapi.dev; object-src 'none'; base-uri 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- الخطوط العربية والأكاديمية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <!-- KaTeX v0.16.11 للمعادلات الرياضية بسط ومقام -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+
+  <!-- أنماط المنصة والهولوغرام ثلاثي الأبعاد -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/hologram.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       الشريط المؤسسي العلوي — مدرسة المعارف + الشعار + الهولوغرام 3D
+       ========================================================= -->
+  <header class="site-header" role="banner">
+    <div class="container header-grid">
+      <!-- شعار المدرسة + اسم المدرسة + الإشراف -->
+      <div class="brand-cluster">
+        <div class="logo-frame">
+          <img src="assets/school-logo.jpg" alt="شعار مدرسة المعارف حلقة ثالثة بنين">
+        </div>
+        <div class="school-info">
+          <div class="school-badge-top">🇦🇪 دولة الإمارات العربية المتحدة • الصف الثاني عشر عام</div>
+          <h1 class="school-name">مدرسة المعارف حلقة ثالثة بنين</h1>
+          <div class="leadership-strip">
+            <span>مدرس المادة: <strong>أ. هشام غنوم</strong></span>
+            <span>مديرة المدرسة: <strong>أ. نوال غريب</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- الشعار ثلاثي الأبعاد الهولوغرافي في شريط العنوان -->
+      <div class="header-holo-center">
+        <div class="holo-stage" aria-label="بالميثاق نبلغ الآفاق">
+          <div class="holo-card">
+            <div class="holo-inner-frame">
+              <div class="holo-text-wrap">
+                <span class="holo-layer holo-layer-3" aria-hidden="true">بالميثاق نبلغ الآفاق</span>
+                <span class="holo-layer holo-layer-2" aria-hidden="true">بالميثاق نبلغ الآفاق</span>
+                <span class="holo-layer holo-layer-1" aria-hidden="true">بالميثاق نبلغ الآفاق</span>
+                <span class="holo-text-3d">بالميثاق نبلغ الآفاق</span>
+              </div>
+            </div>
+            <div class="holo-beam" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- عداد الزوار + زر الوضع الليلي/النهاري -->
+      <div class="header-actions">
+        <div class="visitor-chip" title="عداد زوار الموقع (مباشر مع بديل محلي احتياطي)">
+          <span class="v-dot" aria-hidden="true"></span>
+          <span>الزوار: <strong id="visitor-total-count">—</strong></span>
+          <span style="opacity:0.45">|</span>
+          <span>زياراتك: <strong id="visitor-personal-count">—</strong></span>
+          <span id="visitor-mode-label" class="sr-only">عداد محلي</span>
+        </div>
+        <button type="button" class="icon-btn" id="theme-toggle-btn">☀️ وضع نهاري</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       شريط التبويبات الثابت للتنقل السلس
+       ========================================================= -->
+  <nav class="sticky-nav" aria-label="التنقل الرئيسي">
+    <div class="container nav-wrapper">
+      <button type="button" class="nav-mobile-toggle" id="nav-mobile-toggle" aria-expanded="false" aria-controls="nav-inner-tabs">
+        <span>☰ الأقسام</span>
+        <span class="nav-current-label" id="nav-current-label">🏠 الرئيسية</span>
+      </button>
+      <div class="nav-inner" id="nav-inner-tabs">
+        <button type="button" class="nav-tab active" data-target="sec-home">🏠 الرئيسية</button>
+        <button type="button" class="nav-tab" data-target="sec-lesson1">⚡ 1- الدوائر البسيطة</button>
+        <button type="button" class="nav-tab" data-target="sec-lesson2">🛡️ 2- تطبيقات الدوائر</button>
+        <button type="button" class="nav-tab" data-target="sec-virtual-lab">🛠️ المختبر الافتراضي</button>
+        <button type="button" class="nav-tab" data-target="sec-labs">🔬 المختبرات التفاعلية</button>
+        <button type="button" class="nav-tab" data-target="sec-qbank">📚 بنك الأسئلة</button>
+        <button type="button" class="nav-tab" data-target="sec-glossary">📖 بنك المصطلحات</button>
+        <button type="button" class="nav-tab" data-target="sec-quiz">🏅 اختبر نفسك والشهادة</button>
+        <button type="button" class="nav-tab" data-target="sec-connect">🇦🇪 الربط والهوية</button>
+      </div>
+    </div>
+    <div class="progress-ribbon" title="نسبة التقدم العام في نواتج التعلم والاختبارات">
+      <div class="progress-ribbon-fill" id="global-progress-fill"></div>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       المحتوى الرئيسي
+       ========================================================= -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- =====================================================
+           القسم 0: الصفحة الرئيسية (Hero + بطاقات الدرسين + الإحصائيات)
+           ===================================================== -->
+      <section id="sec-home" class="page-section active">
+        <div class="hero-card">
+          <div class="hero-grid">
+            <div>
+              <div class="hero-pill-row">
+                <span class="pill">الفيزياء — الصف الثاني عشر عام</span>
+                <span class="pill cyan">دوائر التوالي والتوازي</span>
+                <span class="pill emerald">منهج الإمارات العربية المتحدة</span>
+              </div>
+              <h2 class="hero-title">
+                رحلتك التفاعلية لإتقان <span class="accent-gold">دوائر التوالي والتوازي</span><br>
+                <span class="accent-cyan">بفهم أكاديمي وتجارب حية</span>
+              </h2>
+              <p class="hero-desc">
+                منصة تعليمية متكاملة مصمَّمة لطلاب مدرسة المعارف حلقة ثالثة بنين، تجمع بين الشرح العلمي الموثَّق من الكتاب المدرسي والمراجع الأكاديمية، والمعادلات الرياضية بشكلها الطبيعي (بسط ومقام)، و4 مختبرات محاكاة حية، وبنك أسئلة ومصطلحات ثنائي اللغة، واختبارات تقييمية تصدر شهادة إنجاز رسمية.
+              </p>
+              <div class="hero-cta-row">
+                <button type="button" class="btn btn-primary" data-target="sec-lesson1">⚡ ابدأ بالدرس الأول</button>
+                <button type="button" class="btn btn-cyan" data-target="sec-virtual-lab">🛠️ ابنِ دائرتك في المختبر الافتراضي</button>
+                <button type="button" class="btn btn-emerald" data-target="sec-quiz">🏅 اختبر نفسك واحصل على الشهادة</button>
+              </div>
+            </div>
+
+            <!-- رسم تخطيطي حي متحرك للدائرة الكهربائية -->
+            <div class="hero-visual-panel">
+              <svg class="hero-svg-circuit" viewBox="0 0 380 220" role="img" aria-label="مخطط تفاعلي لدائرة توالي وتوازي">
+                <defs>
+                  <linearGradient id="wireGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#00e5ff"/>
+                    <stop offset="100%" stop-color="#f2d28b"/>
+                  </linearGradient>
+                </defs>
+                <!-- Outer circuit loop -->
+                <rect x="34" y="34" width="312" height="152" rx="14" fill="none" stroke="rgba(56,189,248,0.45)" stroke-width="4"/>
+                <!-- Parallel middle branch -->
+                <line x1="230" y1="34" x2="230" y2="186" stroke="rgba(56,189,248,0.45)" stroke-width="4"/>
+                <!-- Animated electron flow -->
+                <rect class="current-anim-path" x="34" y="34" width="312" height="152" rx="14" fill="none" stroke="url(#wireGrad)" stroke-width="3.2"/>
+                <line class="current-anim-path" x1="230" y1="34" x2="230" y2="186" stroke="#10b981" stroke-width="3"/>
+                <!-- Battery -->
+                <rect x="14" y="84" width="40" height="52" rx="8" fill="#0f192e" stroke="#f2d28b" stroke-width="2.5"/>
+                <line x1="20" y1="100" x2="48" y2="100" stroke="#ef4444" stroke-width="3.5"/>
+                <line x1="26" y1="118" x2="42" y2="118" stroke="#38bdf8" stroke-width="4"/>
+                <text x="34" y="156" fill="#f2d28b" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="middle" font-weight="700">ΔV</text>
+                <!-- Series resistor R1 -->
+                <rect x="108" y="20" width="66" height="28" rx="6" fill="#0f192e" stroke="#f2d28b" stroke-width="2"/>
+                <text x="141" y="38" fill="#f2d28b" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="middle" font-weight="700">R₁</text>
+                <!-- Parallel bulb R2 -->
+                <circle cx="230" cy="110" r="24" fill="#1e293b" stroke="#00e5ff" stroke-width="2.5"/>
+                <text x="230" y="114" fill="#00e5ff" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="middle" font-weight="700">R₂</text>
+                <!-- Parallel bulb R3 -->
+                <circle cx="346" cy="110" r="24" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+                <text x="346" y="114" fill="#34d399" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="middle" font-weight="700">R₃</text>
+                <!-- Kirchhoff Junction dots -->
+                <circle cx="230" cy="34" r="5" fill="#fde047"/>
+                <circle cx="230" cy="186" r="5" fill="#fde047"/>
+                <text x="230" y="208" fill="#cbd5e1" font-size="11" font-family="Cairo, sans-serif" text-anchor="middle" font-weight="700">وصلة كيرشوف: ∑I الداخل = ∑I الخارج</text>
+              </svg>
+              <div class="hero-mini-stats">
+                <div class="mini-stat">
+                  <strong>2</strong>
+                  <span>دروس متكاملة</span>
+                </div>
+                <div class="mini-stat">
+                  <strong>5</strong>
+                  <span>مختبرات حية</span>
+                </div>
+                <div class="mini-stat">
+                  <strong>26</strong>
+                  <span>مؤشر أداء</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- بطاقات الإحصائيات السريعة -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div>
+              <div class="stat-val" id="home-progress-stat">0%</div>
+              <div class="stat-label">نسبة إنجازك العام في الوحدة</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon emerald">✅</div>
+            <div>
+              <div class="stat-val" id="home-outcomes-stat">0/26</div>
+              <div class="stat-label">مؤشرات نواتج التعلم المتقنة</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon gold">📚</div>
+            <div>
+              <div class="stat-val">28 + 20</div>
+              <div class="stat-label">سؤال محلول + مصطلح علمي</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon violet">👥</div>
+            <div>
+              <div class="stat-val" id="home-visitor-stat">—</div>
+              <div class="stat-label">إجمالي زيارات المنصة</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- بوابتي القسمين الرسميين -->
+        <div class="grid-2">
+          <div class="lesson-portal-card">
+            <div>
+              <div class="lesson-num">01</div>
+              <h3 style="font-size:1.35rem;color:var(--gold-light)">القسم الأول: الدوائر الكهربائية البسيطة</h3>
+              <p style="color:var(--text-muted);font-size:0.94rem">بناء الأساس العلمي المتين في تحليل دوائر التوالي والتوازي ومجزئ الجهد وقانوني كيرشوف.</p>
+              <ul>
+                <li>نموذج النهر المائي (الجهد، التيار، المقاومة).</li>
+                <li>دوائر التوالي والمقاومة المكافئة ومجزئ الجهد.</li>
+                <li>دوائر التوازي وجمع المقلوب وحل المسائل.</li>
+                <li>قاعدتا الوصلة والحلقة لكيرشوف (حفظ الشحنة والطاقة).</li>
+                <li>15 مؤشر أداء تفاعلي + مختبرين حيَّين.</li>
+              </ul>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
+              <button type="button" class="btn btn-primary btn-sm" data-target="sec-lesson1">دخول الدرس الأول ←</button>
+              <button type="button" class="btn btn-outline btn-sm" data-target="sec-quiz">اختبر نفسك (10 أسئلة)</button>
+            </div>
+          </div>
+
+          <div class="lesson-portal-card">
+            <div>
+              <div class="lesson-num">02</div>
+              <h3 style="font-size:1.35rem;color:var(--cyan)">القسم الثاني: تطبيقات الدوائر الكهربائية</h3>
+              <p style="color:var(--text-muted);font-size:0.94rem">ربط الفيزياء بالحماية الكهربائية المنزلية والدوائر المركبة وأجهزة القياس الدقيقة.</p>
+              <ul>
+                <li>دائرة القصر وأجهزة الأمان (المنصهر، قاطع الدائرة، GFCI).</li>
+                <li>الدوائر المنزلية (مقارنة 120 V بشبكة الإمارات 230 V).</li>
+                <li>استراتيجية تبسيط الدوائر المركبة وتفسير خفوت المصباح.</li>
+                <li>الأميتر والفولتميتر وقنطرة ويتستون المتزنة.</li>
+                <li>11 مؤشر أداء تفاعلي + مختبرين حيَّين.</li>
+              </ul>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
+              <button type="button" class="btn btn-cyan btn-sm" data-target="sec-lesson2">دخول الدرس الثاني ←</button>
+              <button type="button" class="btn btn-outline btn-sm" data-target="sec-labs">فتح محاكي الأمان والمركبة</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           القسم 1: الدوائر الكهربائية البسيطة
+           ===================================================== -->
+      <section id="sec-lesson1" class="page-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">القسم 1 من 2 • الوحدة: دوائر التوالي والتوازي</span>
+            <h2 class="section-title">الدوائر الكهربائية البسيطة</h2>
+            <p class="section-subtitle">دراسة متكاملة لخصائص دوائر التوالي والتوازي، المقاومة المكافئة، مجزئ الجهد، نموذج النهر المائي، وقانوني كيرشوف الأول والثاني مع المعادلات بشكلها الطبيعي (بسط ومقام).</p>
+          </div>
+          <button type="button" class="btn btn-cyan btn-sm" data-target="sec-labs">🔬 جرّب المحاكاة الحية</button>
+        </div>
+
+        <!-- نواتج التعلم التفاعلية (15 مؤشراً) -->
+        <div class="card gold-border">
+          <h3 style="color:var(--gold-light)">🎯 نواتج التعلم ومؤشرات الأداء للدرس الأول (ضع ✓ عند الإتقان)</h3>
+          <div id="outcomes-lesson-1"></div>
+        </div>
+
+        <!-- نموذج النهر المائي -->
+        <div class="card cyan-border">
+          <h3>🌊 نموذج النهر المائي (River Model Analogy)</h3>
+          <p>لتسهيل تصور ما يجري للشحنات غير المرئية داخل الأسلاك، يشبّه الفيزيائيون الدائرة الكهربائية بنهر يجري من أعلى إلى أسفل بمساعدة مضخة مائية:</p>
+          <div class="grid-4">
+            <div class="formula-box">
+              <div class="formula-label">🔋 البطارية / مصدر الجهد</div>
+              <p style="margin:0;font-size:0.9rem">تناظر <strong>مضخة الماء</strong> التي ترفع الماء من المنخفض إلى المرتفع فتمنحه طاقة وضع.</p>
+            </div>
+            <div class="formula-box">
+              <div class="formula-label">📏 فرق الجهد $\Delta V$</div>
+              <p style="margin:0;font-size:0.9rem">يناظر <strong>فرق الارتفاع الرأسي</strong> ($\Delta h$) الذي يدفع الماء للتدفق.</p>
+            </div>
+            <div class="formula-box">
+              <div class="formula-label">⚡ شدة التيار $I$</div>
+              <p style="margin:0;font-size:0.9rem">تناظر <strong>معدل تدفق الماء</strong> (كمية الماء المارة في الثانية).</p>
+            </div>
+            <div class="formula-box">
+              <div class="formula-label">🪨 المقاومة $R$</div>
+              <p style="margin:0;font-size:0.9rem">تناظر <strong>الصخور والشلالات</strong> التي تعيق التدفق وتستهلك طاقة الوضع.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- التوالي والتوازي -->
+        <div class="grid-2">
+          <div class="card">
+            <span class="pill">مسار واحد للتيار</span>
+            <h3 style="color:var(--gold-light);margin-top:0.4rem">أولاً: دوائر التوالي (Series Circuits)</h3>
+            <p>توصل المقاومات بحيث يكون للتيار <strong>مسار واحد فقط</strong>. إذا فُصل أحد المكونات أو احترق، تنفتح الدائرة ويتوقف التيار في جميع المكونات ($I = 0$).</p>
+            <div class="formula-box">
+              <div class="formula-label">المقاومة المكافئة والتيار وفروق الجهد</div>
+              $$R_{\text{eq}} = R_1 + R_2 + R_3 + \dots$$
+              $$I = I_1 = I_2 = I_3 = \frac{\Delta V_{\text{source}}}{R_{\text{eq}}}$$
+              $$\Delta V_{\text{source}} = \Delta V_1 + \Delta V_2 + \Delta V_3$$
+            </div>
+            <div class="callout gold">
+              <h4>تطبيق رياضي ومخبري:</h4>
+              <p style="margin:0">المقاومة المكافئة في التوالي تكون <strong>دائماً أكبر</strong> من أكبر مقاومة مفردة. مثال: $4\ \Omega$ و $8\ \Omega$ على $12\text{ V}$ تعطيان $R_{\text{eq}} = 12\ \Omega$ وتياراً $I = \frac{12}{12} = 1.0\text{ A}$.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="pill cyan">مسارات متعددة ومستقلة</span>
+            <h3 style="color:var(--cyan);margin-top:0.4rem">ثانياً: دوائر التوازي (Parallel Circuits)</h3>
+            <p>توصل المقاومات عبر نقطتين مشتركتين بحيث يتوزع التيار في <strong>أكثر من مسار مستقل</strong>. إذا انطفأ أحد المصابيح، تبقى بقية الفروع مضاءة بكامل سطوعها.</p>
+            <div class="formula-box">
+              <div class="formula-label">مقلوب المقاومة المكافئة والتيارات والجهد</div>
+              $$\frac{1}{R_{\text{eq}}} = \frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{R_3} + \dots$$
+              $$\Delta V_{\text{source}} = \Delta V_1 = \Delta V_2 = \Delta V_3$$
+              $$I_{\text{total}} = I_1 + I_2 + I_3 = \frac{\Delta V}{R_1} + \frac{\Delta V}{R_2} + \frac{\Delta V}{R_3}$$
+            </div>
+            <div class="callout emerald">
+              <h4>صيغة مختصرة لمقاومتين فقط:</h4>
+              <p style="margin:0">$$R_{\text{eq}} = \frac{R_1 R_2}{R_1 + R_2}$$ ودائماً $R_{\text{eq}}$ <strong>أصغر</strong> من أصغر مقاومة في التوازي!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- مجزئ الجهد -->
+        <div class="card gold-border">
+          <h3>🎚️ ثالثاً: مجزئ الجهد (Voltage Divider)</h3>
+          <div class="grid-2" style="align-items:center">
+            <div>
+              <p><strong>مجزئ الجهد</strong> هو دائرة توالي تُصمَّم لتوليد فرق جهد خرج ($\Delta V_2$) أقل من جهد المصدر الرئيسي، ويُستخدم على نطاق واسع في المستشعرات الضوئية (LDR) والحرارية، وضبط مستوى الصوت، ودوائر التحكم في الأقمار الاصطناعية.</p>
+              <p>وبما أن التيار نفسه يمر في $R_1$ و $R_2$:</p>
+              $$I = \frac{\Delta V_{\text{source}}}{R_1 + R_2}$$
+              $$\Delta V_2 = I R_2 = \Delta V_{\text{source}} \cdot \frac{R_2}{R_1 + R_2}$$
+            </div>
+            <div class="formula-box">
+              <div class="formula-label">مثال محلول (الكتاب المدرسي)</div>
+              <p style="margin-bottom:0.4rem">بطارية $\Delta V = 9.0\text{ V}$ مع مقاومتين $R_1 = 400\ \Omega$ و $R_2 = 500\ \Omega$. أوجد $\Delta V_2$:</p>
+              $$\Delta V_2 = 9.0 \cdot \frac{500}{400 + 500} = 9.0 \cdot \frac{500}{900} = 5.0\text{ V}$$
+              <p style="margin:0.4rem 0 0;font-size:0.88rem;color:var(--text-muted)">ويمكنك اختبار إنارة الشوارع الذكية بمستشعر الضوء (LDR) في المختبر 2!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- قانونا كيرشوف -->
+        <div class="grid-2">
+          <div class="card cyan-border">
+            <span class="pill cyan">قانون كيرشوف الأول</span>
+            <h3 style="margin-top:0.4rem">قاعدة الوصلة (Junction Rule)</h3>
+            <p>مجموع شدة التيارات الداخلة إلى أي نقطة تفرّع يساوي مجموع شدة التيارات الخارجة منها:</p>
+            $$\sum I_{\text{in}} = \sum I_{\text{out}}$$
+            <div class="callout emerald">
+              <h4>الارتباط بقانون حفظ أساسي:</h4>
+              <p style="margin:0">تعبير مباشر عن <strong>قانون حفظ الشحنة الكهربائية</strong>؛ فالشحنة لا تتراكم ولا تفنى عند الوصلات.</p>
+            </div>
+          </div>
+
+          <div class="card gold-border">
+            <span class="pill">قانون كيرشوف الثاني</span>
+            <h3 style="margin-top:0.4rem">قاعدة الحلقة (Loop Rule)</h3>
+            <p>المجموع الجبري لتغيرات فرق الجهد حول أي مسار مغلق (حلقة) في الدائرة يساوي صفراً:</p>
+            $$\sum \Delta V = 0 \quad \Longleftrightarrow \quad \Delta V_{\text{source}} = \sum_{i} I_i R_i$$
+            <div class="callout gold">
+              <h4>الارتباط بقانون حفظ أساسي:</h4>
+              <p style="margin:0">تعبير مباشر عن <strong>قانون حفظ الطاقة</strong>؛ فكل طاقة تكتسبها الشحنة من المصدر تُستهلك في المقاومات.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- جدول مقارنة شامل -->
+        <div class="card">
+          <h3>⚖️ مقارنة أكاديمية شاملة: التوالي مقابل التوازي</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>المعيار</th>
+                  <th>دائرة التوالي (Series)</th>
+                  <th>دائرة التوازي (Parallel)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>عدد مسارات التيار</td>
+                  <td>مسار واحد فقط</td>
+                  <td>عدة مسارات مستقلة</td>
+                </tr>
+                <tr>
+                  <td>شدة التيار الكهربائي</td>
+                  <td>ثابتة: $I = I_1 = I_2 = I_3$</td>
+                  <td>تُجمع: $I_{\text{total}} = I_1 + I_2 + I_3$</td>
+                </tr>
+                <tr>
+                  <td>فرق الجهد الكهربائي</td>
+                  <td>يتوزع: $\Delta V = \Delta V_1 + \Delta V_2 + \Delta V_3$</td>
+                  <td>ثابت: $\Delta V = \Delta V_1 = \Delta V_2 = \Delta V_3$</td>
+                </tr>
+                <tr>
+                  <td>المقاومة المكافئة</td>
+                  <td>$R_{\text{eq}} = R_1 + R_2 + \dots$ (أكبر من أكبر مقاومة)</td>
+                  <td>$\frac{1}{R_{\text{eq}}} = \frac{1}{R_1} + \frac{1}{R_2} + \dots$ (أصغر من أصغر مقاومة)</td>
+                </tr>
+                <tr>
+                  <td>عند تلف أحد المصابيح</td>
+                  <td>تنطفئ جميع المصابيح الأخرى</td>
+                  <td>تبقى بقية المصابيح مضاءة بنفس السطوع</td>
+                </tr>
+                <tr>
+                  <td>المصباح الأكثر سطوعاً</td>
+                  <td>ذو المقاومة <strong>الأكبر</strong> ($P = I^2 R$)</td>
+                  <td>ذو المقاومة <strong>الأصغر</strong> ($P = \frac{\Delta V^2}{R}$)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           القسم 2: تطبيقات الدوائر الكهربائية
+           ===================================================== -->
+      <section id="sec-lesson2" class="page-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">القسم 2 من 2 • الوحدة: دوائر التوالي والتوازي</span>
+            <h2 class="section-title">تطبيقات الدوائر الكهربائية</h2>
+            <p class="section-subtitle">أجهزة الأمان الكهربائية، الدوائر المنزلية في الإمارات ($230\text{ V}$)، استراتيجية تحليل الدوائر المركبة وخفوت المصباح، الأميتر والفولتميتر، وتحدي قنطرة ويتستون.</p>
+          </div>
+          <button type="button" class="btn btn-cyan btn-sm" data-target="sec-labs">🔬 افتح محاكي الأمان والدائرة المركبة</button>
+        </div>
+
+        <!-- نواتج التعلم التفاعلية (11 مؤشراً) -->
+        <div class="card cyan-border">
+          <h3 style="color:var(--cyan)">🎯 نواتج التعلم ومؤشرات الأداء للدرس الثاني (ضع ✓ عند الإتقان)</h3>
+          <div id="outcomes-lesson-2"></div>
+        </div>
+
+        <!-- أجهزة الأمان ودائرة القصر -->
+        <div class="card danger-border">
+          <h3>🛡️ أولاً: دائرة القصر وأجهزة الأمان الكهربائية (ص 91)</h3>
+          <div class="callout danger">
+            <h4>ما هي دائرة القصر (Short Circuit)؟</h4>
+            <p style="margin:0">تحدث عندما يتكوّن مسار للتيار ذو <strong>مقاومة منخفضة للغاية</strong> ($R \to 0$). وبحسب قانون أوم $I = \frac{\Delta V}{R}$ يرتفع التيار فجأة لمستويات خطيرة، فيولّد طاقة حرارية هائلة ($P = I^2 R$) قادرة على صهر العوازل وإشعال الحرائق!</p>
+          </div>
+          <div class="grid-3">
+            <div class="formula-box">
+              <div class="formula-label">1) المنصهر (Fuse)</div>
+              <p style="font-size:0.9rem;margin:0">قطعة فلزية رفيعة قصيرة الطول تُوصَّل على <strong>التوالي</strong>؛ تنصهر وتقطع الدائرة عند تجاوز التيار حداً معيناً (مثل $15\text{ A}$). يجب استبدالها بعد الانصهار.</p>
+            </div>
+            <div class="formula-box">
+              <div class="formula-label">2) قاطع الدائرة (Circuit Breaker)</div>
+              <p style="font-size:0.9rem;margin:0">مفتاح آلي يحوي <strong>شريطاً ثنائي الفلز</strong>؛ يسخن عند الحمل الزائد فيتقوّس ويفك المزلاج ليفتح نقاط التلامس. يُعاد تشغيله بالضغط بعد إزالة العطل.</p>
+            </div>
+            <div class="formula-box">
+              <div class="formula-label">3) قاطع الأعطال الأرضية (GFCI)</div>
+              <p style="font-size:0.9rem;margin:0">جهاز إلكتروني ذكي يستشعر أي فرق ضئيل ($\Delta I &gt; 5\text{ mA}$) بين السلك الداخل والعائد (مثل تسرب التيار للماء أو الجسم)، فيفصل فوراً لحماية الإنسان من الصعق.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- الدوائر المنزلية (الكتاب 120V vs الإمارات 230V) -->
+        <div class="grid-2">
+          <div class="card">
+            <h3>🏠 ثانياً: الدوائر المنزلية (مثال الكتاب ص 92)</h3>
+            <p>تُوصَّل الأجهزة المنزلية على <strong>التوازي</strong> ليعمل كل جهاز باستقلالية وبنفس فرق الجهد، بينما يُوصَّل المنصهر أو القاطع على <strong>التوالي</strong> لحماية السلك الرئيسي.</p>
+            <div class="formula-box">
+              <div class="formula-label">التحقق من منصهر $15\text{ A}$ على جهد $120\text{ V}$</div>
+              $$I_{\text{TV}} = \frac{240\text{ W}}{120\text{ V}} = 2.0\text{ A}, \quad I_{\text{iron}} = \frac{720\text{ W}}{120\text{ V}} = 6.0\text{ A}$$
+              $$I_{\text{dryer}} = \frac{1440\text{ W}}{120\text{ V}} = 12.0\text{ A}$$
+              $$I_{\text{total}} = 2.0 + 6.0 + 12.0 = 20.0\text{ A} &gt; 15\text{ A}$$
+            </div>
+            <p style="color:var(--danger);font-weight:700;margin:0">النتيجة: ينصهر المنصهر فوراً ويفتح الدائرة لحماية الأسلاك!</p>
+          </div>
+
+          <div class="card gold-border">
+            <h3>🇦🇪 مقارنة مع الشبكة الكهربائية في دولة الإمارات</h3>
+            <p>تعمل المنازل والمباني في دولة الإمارات وفق المعيار القياسي لهيئة كهرباء ومياه دبي (DEWA) وشركات الكهرباء الوطنية:</p>
+            <div class="formula-box">
+              <div class="formula-label">التيار الكلي لنفس الأجهزة الثلاثة على $230\text{ V}$</div>
+              $$I_{\text{total}} = \frac{240 + 720 + 1440}{230\text{ V}} = \frac{2400\text{ W}}{230\text{ V}} \approx 10.43\text{ A}$$
+            </div>
+            <div class="callout emerald">
+              <h4>لماذا يعدّ جهد $230\text{ V}$ أكثر كفاءة؟</h4>
+              <p style="margin:0">لنفس القدرة المطلوبة، يحتاج جهد $230\text{ V}$ إلى <strong>تيار أقل بنحو النصف</strong> تقريباً مقارنة بـ $120\text{ V}$، مما يخفض الفاقد الحراري في الأسلاك ($P_{\text{loss}} = I^2 R$) بمقدار يُقارب <strong>الربع</strong>!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- الدوائر المركبة واستراتيجية الحل -->
+        <div class="card">
+          <h3>🧩 ثالثاً: الدوائر المركبة (Combination Series-Parallel Circuits)</h3>
+          <p>تحتوي معظم الدوائر العملية على توصيل توالي وتوازي معاً؛ مثل مقاومة الأسلاك المنزلية الصغيرة ($R_s$) الموصولة على التوالي مع الأجهزة المتوازية. وعند تشغيل مجفف الشعر يزيد التيار الكلي فيزداد هبوط الجهد في السلك ($\Delta V_s = I R_s$)، فينخفض الجهد عبر المصباح <strong>ويخفت ضوؤه</strong>.</p>
+          <div class="grid-2">
+            <div class="formula-box">
+              <div class="formula-label">خطوات استراتيجية التحليل (ص 93)</div>
+              <ol style="margin:0.3rem 0 0;padding-right:1.2rem;font-size:0.93rem">
+                <li>ارسم مخططاً واضحاً للدائرة الكهربائية مع جميع القيم.</li>
+                <li>أوجد المقاومات الموصولة على <strong>التوازي</strong> واستبدل بها مقاومة مكافئة $R_p$.</li>
+                <li>أوجد المقاومات الموصولة الآن على <strong>التوالي</strong> واستبدل بها مكافئاً مفرداً.</li>
+                <li>كرّر الخطوتين حتى تحصل على $R_{\text{eq}}$ واحدة، احسب التيار الكلي $I = \frac{\Delta V}{R_{\text{eq}}}$، ثم ارجع عكسياً لإيجاد كل جهد وتيار وقدرة!</li>
+              </ol>
+            </div>
+            <div class="formula-box">
+              <div class="formula-label">مثال 4 (ص 94): $125\text{ V}$, $R_s=1.50\ \Omega$, $R_1=125\ \Omega \parallel R_2=12.0\ \Omega$</div>
+              $$R_p = \frac{125 \times 12.0}{125 + 12.0} = \frac{1500}{137} \approx 10.95\ \Omega$$
+              $$R_{\text{eq}} = 1.50 + 10.95 = 12.45\ \Omega, \quad I = \frac{125}{12.45} \approx 10.04\text{ A}$$
+              $$\Delta V_s = (10.04)(1.50) \approx 15.06\text{ V} \Rightarrow \Delta V_1 = 109.94\text{ V}$$
+              $$I_1 = \frac{109.94}{125} \approx 0.880\text{ A}$$
+            </div>
+          </div>
+        </div>
+
+        <!-- أجهزة القياس وقنطرة ويتستون -->
+        <div class="grid-2">
+          <div class="card cyan-border">
+            <h3>📏 رابعاً: الأميتر والفولتميتر (ص 95)</h3>
+            <div class="table-wrap">
+              <table class="data-table" style="min-width:100%">
+                <thead>
+                  <tr><th>الجهاز</th><th>الوظيفة</th><th>التوصيل</th><th>مقاومته الداخلية</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>الأميتر</strong></td>
+                    <td>قياس شدة التيار</td>
+                    <td>على <strong>التوالي</strong></td>
+                    <td>صغيرة جداً ($\approx 0.01\ \Omega$)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>الفولتميتر</strong></td>
+                    <td>قياس فرق الجهد</td>
+                    <td>على <strong>التوازي</strong></td>
+                    <td>كبيرة جداً ($\approx 10\text{ M}\Omega$)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:0.7rem;font-size:0.9rem;color:var(--text-muted)">توصيل الأميتر على التوازي يُحدث <strong>دائرة قصر</strong> خطرة، وتوصيل الفولتميتر على التوالي يكاد <strong>يقطع التيار</strong> عن الدائرة.</p>
+          </div>
+
+          <div class="card gold-border">
+            <h3>⚖️ تحدي الكتاب: قنطرة ويتستون المتزنة (ص 92)</h3>
+            <p style="font-size:0.94rem">الجلفانومتر يقيس التيارات والجهود الصغيرة جداً. وعندما تصبح قراءته بين النقطتين A و B مساويةً للصفر نقول إن القنطرة <strong>متزنة</strong>؛ ولا يلزم أن تتساوى المقاومات الأربع بل يكفي تساوي نسبتَي مجزئَي الجهد:</p>
+            $$\frac{R_2}{R_3} = \frac{R_4}{R_5}$$
+            <p style="margin:0;font-size:0.89rem;color:var(--text-soft)">استُبدلت إحدى المقاومات بمقاومة متغيرة لموازنة القنطرة وحساب أي مقاومة مجهولة بدقة هندسية عالية.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           قسم المختبر الافتراضي المفتوح لبناء الدوائر ورسم البياني
+           ===================================================== -->
+      <section id="sec-virtual-lab" class="page-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">مختبر بناء الدوائر المفتوح • توالي • توازي • مركبة • رسم بياني</span>
+            <h2 class="section-title">المختبر الافتراضي لبناء الدوائر الكهربائية 🛠️</h2>
+            <p class="section-subtitle">ابنِ دائرتك بنفسك من الصفر، غيّر قيم البطاريات والمقاومات والمصابيح بحرية، أضف الأميتر والفولتميتر (ومجسّي القياس الحرّين)، ارصد النتائج في الجدول، وارسم الخطوط البيانية واستنتج الميل تلقائياً.</p>
+          </div>
+          <div class="lab-mode-tabs">
+            <button type="button" class="mode-btn active" data-vlab-exp="free">بناء حر</button>
+            <button type="button" class="mode-btn" data-vlab-exp="ohm">تجربة أوم</button>
+            <button type="button" class="mode-btn" data-vlab-exp="series">تجربة التوالي</button>
+            <button type="button" class="mode-btn" data-vlab-exp="parallel">تجربة التوازي</button>
+            <button type="button" class="mode-btn" data-vlab-exp="combo">دائرة مركبة</button>
+          </div>
+        </div>
+
+        <!-- شريط الإرشادات الاستقصائية للتجربة الحالية -->
+        <div id="vlab-exp-guide" class="vlab-guide-banner"></div>
+
+        <!-- لوحة المختبر الرئيسية -->
+        <div class="lab-shell">
+          <!-- شريط إضافة العناصر الكهربائية والأدوات -->
+          <div class="vlab-toolbar" aria-label="صندوق العناصر الكهربائية والأدوات">
+            <div class="vlab-tool-group">
+              <span class="vlab-group-label">إضافة عنصر:</span>
+              <button type="button" class="vlab-tool-btn" data-vlab-add="battery">🔋 بطارية</button>
+              <button type="button" class="vlab-tool-btn" data-vlab-add="resistor">🧱 مقاوم</button>
+              <button type="button" class="vlab-tool-btn" data-vlab-add="bulb">💡 مصباح</button>
+              <button type="button" class="vlab-tool-btn" data-vlab-add="switch">⏻ مفتاح</button>
+              <button type="button" class="vlab-tool-btn" data-vlab-add="fuse">🧯 منصهر</button>
+              <button type="button" class="vlab-tool-btn meter-a" data-vlab-add="ammeter">🅰️ أميتر</button>
+              <button type="button" class="vlab-tool-btn meter-v" data-vlab-add="voltmeter">🆅 فولتميتر</button>
+              <button type="button" class="vlab-tool-btn" data-vlab-add="wire">➖ سلك</button>
+            </div>
+            <div class="vlab-tool-group">
+              <button type="button" class="mode-btn" id="vlab-wire-mode-btn">🔌 وضع مدّ الأسلاك</button>
+              <button type="button" class="mode-btn" id="vlab-probe-btn">🔍 مجسّا الفولتميتر الحرّان</button>
+              <button type="button" class="mode-btn active" id="vlab-values-btn">🏷️ القيم</button>
+              <button type="button" class="vlab-tool-btn" id="vlab-undo-btn" disabled>↩️ تراجع</button>
+              <button type="button" class="vlab-tool-btn danger" id="vlab-clear-btn">🧹 مسح الطاولة</button>
+            </div>
+          </div>
+
+          <!-- خيارات العرض واتجاه التيار -->
+          <div class="vlab-subbar">
+            <div class="lab-mode-tabs">
+              <span class="vlab-group-label">النمط:</span>
+              <button type="button" class="mode-btn active" data-vlab-view="lifelike">واقعي تفاعلي</button>
+              <button type="button" class="mode-btn" data-vlab-view="schematic">رموز المخطط القياسي</button>
+            </div>
+            <div class="lab-mode-tabs">
+              <span class="vlab-group-label">التيار:</span>
+              <button type="button" class="mode-btn active" data-vlab-flow="electron">إلكترونات (− → +)</button>
+              <button type="button" class="mode-btn" data-vlab-flow="conventional">اصطلاحي (+ → −)</button>
+              <button type="button" class="mode-btn" data-vlab-flow="none">إخفاء</button>
+            </div>
+          </div>
+
+          <!-- مساحة العمل: الطاولة الشبكية + لوحة خصائص العنصر -->
+          <div class="vlab-workspace">
+            <div>
+              <div class="vlab-canvas-stage">
+                <canvas id="vlab-canvas" class="sim-canvas" width="900" height="520" aria-label="طاولة بناء الدوائر الكهربائية الافتراضية"></canvas>
+              </div>
+              <div id="vlab-warnings" class="safety-alert-bar hidden"></div>
+              <div id="vlab-summary" class="readout-grid"></div>
+              <div id="vlab-formula" class="math-block"></div>
+            </div>
+
+            <aside class="controls-panel vlab-inspector-panel" aria-label="خصائص العنصر المحدد">
+              <h3 style="font-size:1rem;color:var(--gold-light);margin:0 0 0.3rem">⚙️ خصائص العنصر المحدد</h3>
+              <div id="vlab-inspector"></div>
+              <div class="callout" style="margin:0.65rem 0 0;padding:0.7rem 0.85rem;font-size:0.82rem">
+                <strong>💡 تلميح سريع:</strong>
+                <ul style="margin:0.25rem 0 0;padding-right:1.1rem">
+                  <li>اسحب من أي دائرة طرفية لمدّ سلك توصيل جديد، أو فعّل <strong>«وضع مدّ الأسلاك»</strong> للنقر بين نقطتين.</li>
+                  <li>انقر نقرة سريعة على <strong>المفتاح</strong> لفتحه أو إغلاقه.</li>
+                  <li>وصّل <strong>الأميتر على التوالي</strong> و<strong>الفولتميتر على التوازي</strong>، أو استخدم المجسّين الحرّين لقياس الجهد بين أي نقطتين.</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- استوديو رصد النتائج والرسم البياني -->
+        <div class="vlab-studio-grid">
+          <!-- العمود الأيمن: جدول رصد البيانات -->
+          <div class="card gold-border" style="margin-bottom:0">
+            <div class="vlab-panel-head">
+              <div>
+                <h3 style="margin:0;color:var(--gold-light)">📊 جدول رصد النتائج والتجارب</h3>
+                <span style="font-size:0.82rem;color:var(--text-muted)">القيم قابلة للتعديل اليدوي المباشر ويتحدث الرسم البياني فوراً</span>
+              </div>
+              <span class="pill cyan" id="vlab-data-count">0 قراءة</span>
+            </div>
+
+            <div class="vlab-record-bar">
+              <select id="vlab-record-source" class="filter-select" aria-label="مصدر القراءة">
+                <option value="auto">مصدر الرصد: تلقائي (الأجهزة الموصولة)</option>
+                <option value="source">المصدر الكلي للدائرة (ΔV الكلي و I الكلي)</option>
+                <option value="selected">العنصر المحدد حالياً فقط</option>
+              </select>
+              <button type="button" class="btn btn-emerald btn-sm" id="vlab-record-btn">📌 رصد القراءة الحالية</button>
+              <button type="button" class="btn btn-outline btn-sm" id="vlab-add-row-btn">➕ صف يدوي</button>
+              <button type="button" class="btn btn-outline btn-sm" id="vlab-export-csv-btn">📥 تصدير CSV</button>
+              <button type="button" class="btn btn-danger btn-sm" id="vlab-clear-data-btn">🧹 مسح</button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table vlab-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>N</th>
+                    <th>R (Ω)</th>
+                    <th>Req (Ω)</th>
+                    <th>ΔV (V)</th>
+                    <th>I (A)</th>
+                    <th>P (W)</th>
+                    <th>حذف</th>
+                  </tr>
+                </thead>
+                <tbody id="vlab-data-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- العمود الأيسر: الرسم البياني والتحليل الرياضي -->
+          <div class="card cyan-border" style="margin-bottom:0">
+            <div class="vlab-panel-head">
+              <div>
+                <h3 style="margin:0;color:var(--cyan)">📈 الرسم البياني والتحليل الرياضي</h3>
+                <span style="font-size:0.82rem;color:var(--text-muted)">مرّر المؤشر فوق أي نقطة لعرض إحداثياتها الدقيقة</span>
+              </div>
+              <button type="button" class="btn btn-cyan btn-sm" id="vlab-save-png-btn">📸 حفظ الرسم PNG</button>
+            </div>
+
+            <div class="vlab-graph-controls">
+              <div class="vlab-axis-selects">
+                <label>المحور الأفقي (X):
+                  <select id="vlab-axis-x" class="filter-select">
+                    <option value="I">شدة التيار I (A)</option>
+                    <option value="V">فرق الجهد ΔV (V)</option>
+                    <option value="R">المقاومة R (Ω)</option>
+                    <option value="invR">مقلوب المقاومة 1/R (Ω⁻¹)</option>
+                    <option value="Req">المقاومة المكافئة Req (Ω)</option>
+                    <option value="P">القدرة P (W)</option>
+                    <option value="N">عدد العناصر N</option>
+                  </select>
+                </label>
+                <label>المحور الرأسي (Y):
+                  <select id="vlab-axis-y" class="filter-select">
+                    <option value="V">فرق الجهد ΔV (V)</option>
+                    <option value="I">شدة التيار I (A)</option>
+                    <option value="P">القدرة P (W)</option>
+                    <option value="Req">المقاومة المكافئة Req (Ω)</option>
+                    <option value="R">المقاومة R (Ω)</option>
+                    <option value="invR">مقلوب المقاومة 1/R (Ω⁻¹)</option>
+                    <option value="N">عدد العناصر N</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="vlab-quick-plots">
+                <span style="font-size:0.78rem;color:var(--text-muted);font-weight:700">قوالب سريعة:</span>
+                <button type="button" class="vlab-preset-btn" data-vlab-plot="I,V">ΔV مقابل I</button>
+                <button type="button" class="vlab-preset-btn" data-vlab-plot="V,I">I مقابل ΔV</button>
+                <button type="button" class="vlab-preset-btn" data-vlab-plot="invR,I">I مقابل 1/R</button>
+                <button type="button" class="vlab-preset-btn" data-vlab-plot="N,Req">Req مقابل N</button>
+                <button type="button" class="vlab-preset-btn" data-vlab-plot="I,P">P مقابل I</button>
+              </div>
+
+              <div class="vlab-graph-checks">
+                <label><input type="checkbox" id="vlab-opt-connect" checked> توصيل النقاط</label>
+                <label><input type="checkbox" id="vlab-opt-bestfit" checked> خط أفضل مطابقة (Best-Fit)</label>
+                <label><input type="checkbox" id="vlab-opt-zero" checked> البدء من الصفر (0,0)</label>
+              </div>
+            </div>
+
+            <div class="vlab-graph-stage">
+              <canvas id="vlab-graph-canvas" class="sim-canvas" width="680" height="400" aria-label="الرسم البياني التفاعلي لنتائج التجربة"></canvas>
+            </div>
+
+            <div id="vlab-graph-analysis" class="vlab-analysis-box"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           قسم المختبرات والمحاكيات التفاعلية الأربع
+           ===================================================== -->
+      <section id="sec-labs" class="page-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">تجارب تفاعلية ثلاثية الأبعاد (3D) • تدوير 360° ومؤثرات صوتية</span>
+            <h2 class="section-title">المختبرات الفيزيائية ثلاثية الأبعاد 🧊</h2>
+            <p class="section-subtitle">اسحب أي مختبر بالماوس أو الإصبع لتدويره 360°، غيّر زاوية الكاميرا، واستكشف الشحنات والمصابيح والتوربينات والأمان الكهربائي بصوت وصورة تفاعلية مذهلة!</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem">
+            <button type="button" class="btn btn-cyan btn-sm" data-target="sec-virtual-lab">🛠️ ابنِ دائرتك في المختبر الافتراضي</button>
+            <button type="button" class="mode-btn active" data-sound-toggle="true">🔊 الصوت مفعّل</button>
+          </div>
+        </div>
+
+        <div class="callout gold" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:1.25rem">
+          <div>
+            <h4 style="margin:0">🛠️ هل تريد بناء دوائر التوالي والتوازي والمركبة بنفسك ورسم الخطوط البيانية؟</h4>
+            <p style="margin:0.15rem 0 0;font-size:0.88rem">انتقل إلى المختبر الافتراضي المفتوح لإضافة المقاومات والبطاريات والمصابيح والأميتر والفولتميتر ورصد النتائج عملياً.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" data-target="sec-virtual-lab">فتح المختبر الافتراضي ←</button>
+        </div>
+
+        <!-- المختبر 1: التوالي والتوازي ونموذج النهر 3D -->
+        <div class="lab-shell">
+          <div class="lab-header">
+            <div>
+              <h3 style="margin:0;color:var(--gold-light)"><span class="badge-3d-tag">3D</span> المختبر 1: دوائر التوالي والتوازي ونموذج النهر المائي</h3>
+              <span style="font-size:0.84rem;color:var(--text-muted)">مصابيح إديسون متوهجة، مفاتيح سكينية متحركة، توربينات مائية 3D دوّارة، وتحقق حي من كيرشوف</span>
+            </div>
+            <div class="lab-mode-tabs">
+              <button type="button" class="mode-btn active" data-lab1-mode="series">توالي 3D</button>
+              <button type="button" class="mode-btn" data-lab1-mode="parallel">توازي 3D</button>
+              <button type="button" class="mode-btn" data-lab1-mode="river">نموذج النهر 3D</button>
+            </div>
+          </div>
+
+          <div class="mission-bar" id="lab1-mission">🎯 <strong>مهمة استقصائية:</strong> حوّل الدائرة إلى <strong>توازي 3D</strong> ثم افتح مفتاح أحد المصابيح ولاحظ بقاء البقية مضاءة!</div>
+
+          <div class="lab-layout">
+            <div>
+              <div class="lab-3d-toolbar">
+                <div class="cam-btn-row">
+                  <button type="button" class="cam-btn active" data-cam-lab1="iso">🧊 منظور 3D</button>
+                  <button type="button" class="cam-btn" data-cam-lab1="top">🗺️ علوي</button>
+                  <button type="button" class="cam-btn" data-cam-lab1="orbit">🔄 دوران تلقائي</button>
+                </div>
+                <span style="font-size:0.76rem;color:var(--text-muted)">اسحب لتدوير الطاولة 360°</span>
+              </div>
+              <div class="sim-stage">
+                <canvas id="lab1-canvas" class="sim-canvas" width="720" height="390"></canvas>
+              </div>
+              <div id="lab1-readouts" class="readout-grid"></div>
+              <div id="lab1-formula" class="math-block"></div>
+              <div id="lab1-kirchhoff" class="kirchhoff-box"></div>
+            </div>
+
+            <div class="controls-panel">
+              <div class="control-group">
+                <div class="control-row"><span>عدد المقاومات / المصابيح:</span></div>
+                <div class="lab-mode-tabs">
+                  <button type="button" class="mode-btn" data-lab1-count="2">مقاومتان</button>
+                  <button type="button" class="mode-btn active" data-lab1-count="3">3 مقاومات</button>
+                </div>
+              </div>
+              <div class="control-group">
+                <div class="control-row"><span>فرق جهد البطارية ($\Delta V$):</span><span class="control-val" id="lab1-v-val">12 V</span></div>
+                <input type="range" id="lab1-v" min="3" max="24" step="1" value="12">
+              </div>
+              <div class="control-group" id="lab1-r1-group">
+                <div class="control-row"><span>المقاومة $R_1$:</span><span class="control-val" id="lab1-r1-val">10 Ω</span></div>
+                <input type="range" id="lab1-r1" min="2" max="100" step="1" value="10">
+              </div>
+              <div class="control-group" id="lab1-r2-group">
+                <div class="control-row"><span>المقاومة $R_2$:</span><span class="control-val" id="lab1-r2-val">20 Ω</span></div>
+                <input type="range" id="lab1-r2" min="2" max="100" step="1" value="20">
+              </div>
+              <div class="control-group" id="lab1-r3-group">
+                <div class="control-row"><span>المقاومة $R_3$:</span><span class="control-val" id="lab1-r3-val">30 Ω</span></div>
+                <input type="range" id="lab1-r3" min="2" max="100" step="1" value="30">
+              </div>
+              <div class="control-group">
+                <div class="control-row"><span>مفاتيح التحكم المستقلة (جرّب فصل مصباح!):</span></div>
+                <div class="switch-row">
+                  <button type="button" class="toggle-chip on" id="lab1-sw1">● مفتاح R1 (مغلق)</button>
+                  <button type="button" class="toggle-chip on" id="lab1-sw2">● مفتاح R2 (مغلق)</button>
+                  <button type="button" class="toggle-chip on" id="lab1-sw3">● مفتاح R3 (مغلق)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- المختبر 2: مجزئ الجهد و شارع الإمارات الذكي 3D -->
+        <div class="lab-shell">
+          <div class="lab-header">
+            <div>
+              <h3 style="margin:0;color:var(--cyan)"><span class="badge-3d-tag">3D</span> المختبر 2: مجزئ الجهد وإنارة شوارع الإمارات الذكية (LDR)</h3>
+              <span style="font-size:0.84rem;color:var(--text-muted)">سماء تتحول حياً من النهار إلى الليل مع عمود إنارة 3D بمخروط ضوئي حجمي ومنحنى ΔV₂ الحي</span>
+            </div>
+            <button type="button" class="mode-btn" id="lab2-ldr-toggle">🌙 تفعيل وضع المستشعر الضوئي (LDR)</button>
+          </div>
+          <div class="mission-bar" id="lab2-mission">🎯 <strong>مهمة استقصائية:</strong> فعّل وضع <strong>LDR</strong> واخفض الإضاءة إلى أقل من 35% لتضيء إنارة الشارع الذكية تلقائياً!</div>
+          <div class="lab-layout">
+            <div>
+              <div class="lab-3d-toolbar">
+                <div class="cam-btn-row">
+                  <button type="button" class="cam-btn active" data-cam-lab2="iso">🧊 منظور 3D</button>
+                  <button type="button" class="cam-btn" data-cam-lab2="top">🗺️ علوي</button>
+                  <button type="button" class="cam-btn" data-cam-lab2="orbit">🔄 دوران تلقائي</button>
+                </div>
+                <span style="font-size:0.76rem;color:var(--text-muted)">اسحب لتدوير المشهد الليلي/النهاري</span>
+              </div>
+              <div class="sim-stage">
+                <canvas id="lab2-canvas" class="sim-canvas" width="720" height="380"></canvas>
+              </div>
+              <div id="lab2-readouts" class="readout-grid"></div>
+              <div id="lab2-formula" class="math-block"></div>
+            </div>
+            <div class="controls-panel">
+              <div class="control-group">
+                <div class="control-row"><span>جهد المصدر ($\Delta V$):</span><span class="control-val" id="lab2-v-val">9.0 V</span></div>
+                <input type="range" id="lab2-v" min="3" max="24" step="0.5" value="9">
+              </div>
+              <div class="control-group">
+                <div class="control-row"><span>المقاومة العلوية $R_1$:</span><span class="control-val" id="lab2-r1-val">400 Ω</span></div>
+                <input type="range" id="lab2-r1" min="50" max="1000" step="10" value="400">
+              </div>
+              <div class="control-group">
+                <div class="control-row"><span>المقاومة السفلية $R_2$:</span><span class="control-val" id="lab2-r2-val">500 Ω</span></div>
+                <input type="range" id="lab2-r2" min="50" max="1000" step="10" value="500">
+              </div>
+              <div class="control-group hidden" id="lab2-light-wrap">
+                <div class="control-row"><span>شدة الإضاءة المحيطة:</span><span class="control-val" id="lab2-light-val">50%</span></div>
+                <input type="range" id="lab2-light" min="0" max="100" step="1" value="50">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- المختبر 3: الدائرة المنزلية وأجهزة الأمان 3D -->
+        <div class="lab-shell">
+          <div class="lab-header">
+            <div>
+              <h3 style="margin:0;color:var(--emerald)"><span class="badge-3d-tag">3D</span> المختبر 3: لوحة الأمان والمنزل الذكي (المنصهر / القاطع / GFCI)</h3>
+              <span style="font-size:0.84rem;color:var(--text-muted)">منصهر زجاجي متوهج، شريط ثنائي الفلز يتقوّس حياً، 4 أجهزة 3D، شرارات قصر، وتسرب ماء GFCI</span>
+            </div>
+            <div class="lab-mode-tabs">
+              <button type="button" class="mode-btn active" data-lab3-v="120">مثال الكتاب (120 V)</button>
+              <button type="button" class="mode-btn" data-lab3-v="230">شبكة الإمارات (230 V)</button>
+            </div>
+          </div>
+          <div class="mission-bar" id="lab3-mission">🎯 <strong>مهمة استقصائية:</strong> شغّل الأجهزة الثلاثة على <strong>120 V / 15 A</strong> حتى ينصهر المنصهر، ثم بدّل إلى <strong>شبكة الإمارات 230 V</strong> وقارن!</div>
+          <div class="lab-layout">
+            <div>
+              <div class="lab-3d-toolbar">
+                <div class="cam-btn-row">
+                  <button type="button" class="cam-btn active" data-cam-lab3="iso">🧊 منظور 3D</button>
+                  <button type="button" class="cam-btn" data-cam-lab3="top">🗺️ علوي</button>
+                  <button type="button" class="cam-btn" data-cam-lab3="orbit">🔄 دوران تلقائي</button>
+                </div>
+                <span style="font-size:0.76rem;color:var(--text-muted)">اسحب لاستعراض الأجهزة والمنصهر 3D</span>
+              </div>
+              <div class="sim-stage">
+                <canvas id="lab3-canvas" class="sim-canvas" width="720" height="390"></canvas>
+              </div>
+              <div id="lab3-alert" class="safety-alert-bar"></div>
+              <div id="lab3-readouts" class="readout-grid"></div>
+              <div id="lab3-formula" class="math-block"></div>
+            </div>
+            <div class="controls-panel">
+              <div class="control-group">
+                <div class="control-row"><span>سعة المنصهر / القاطع الرئيسي:</span></div>
+                <div class="lab-mode-tabs">
+                  <button type="button" class="mode-btn" data-lab3-fuse="10">10 A</button>
+                  <button type="button" class="mode-btn active" data-lab3-fuse="15">15 A</button>
+                  <button type="button" class="mode-btn" data-lab3-fuse="20">20 A</button>
+                </div>
+              </div>
+              <div class="control-group">
+                <div class="control-row"><span>تشغيل / إيقاف الأجهزة المنزلية (توازي):</span></div>
+                <div id="lab3-appliances" class="appliance-grid"></div>
+              </div>
+              <div style="display:grid;gap:0.5rem;margin-top:0.3rem">
+                <button type="button" class="btn btn-danger btn-sm" id="lab3-short-btn">⚡ محاكاة دائرة قصر (Short Circuit)</button>
+                <button type="button" class="btn btn-cyan btn-sm" id="lab3-gfci-btn">💧 محاكاة عطل أرضي (تسرب ماء — GFCI)</button>
+                <button type="button" class="btn btn-emerald btn-sm" id="lab3-reset-btn">🔄 استبدال المنصهر / إعادة ضبط القاطع</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- المختبر 4أ: الدائرة المركبة وخفوت المصباح 3D -->
+        <div class="lab-shell">
+          <div class="lab-header">
+            <div>
+              <h3 style="margin:0;color:var(--gold-light)"><span class="badge-3d-tag">3D</span> المختبر 4أ: الدائرة المركبة وخفوت المصباح (مثال 4 ص 94)</h3>
+              <span style="font-size:0.84rem;color:var(--text-muted)">شاهد خفوت المصباح الزجاجي 3D وتوهج سلك التوالي عند دوران مجفف الشعر ثلاثي الأبعاد!</span>
+            </div>
+            <div class="step-badge-row" style="margin:0">
+              <button type="button" class="mode-btn active" data-lab4a-step="1">خطوة 1: الأصلية</button>
+              <button type="button" class="mode-btn" data-lab4a-step="2">خطوة 2: تبسيط التوازي</button>
+              <button type="button" class="mode-btn" data-lab4a-step="3">خطوة 3: المكافئ الكلي</button>
+            </div>
+          </div>
+          <div class="lab-layout">
+            <div>
+              <div class="lab-3d-toolbar">
+                <div class="cam-btn-row">
+                  <button type="button" class="cam-btn active" data-cam-lab4a="iso">🧊 منظور 3D</button>
+                  <button type="button" class="cam-btn" data-cam-lab4a="top">🗺️ علوي</button>
+                  <button type="button" class="cam-btn" data-cam-lab4a="orbit">🔄 دوران تلقائي</button>
+                </div>
+                <span style="font-size:0.76rem;color:var(--text-muted)">اسحب لتدوير الدائرة المركبة 3D</span>
+              </div>
+              <div class="sim-stage">
+                <canvas id="lab4a-canvas" class="sim-canvas" width="720" height="380"></canvas>
+              </div>
+              <div id="lab4a-readouts" class="readout-grid"></div>
+              <div id="lab4a-formula" class="math-block"></div>
+            </div>
+            <div class="controls-panel">
+              <button type="button" class="toggle-chip on" id="lab4a-dryer-toggle" style="justify-content:center;padding:0.55rem">🌀 المجفف يعمل (لاحظ خفوت المصباح!)</button>
+              <div class="control-group">
+                <div class="control-row"><span>جهد المصدر ($\Delta V$):</span><span class="control-val" id="lab4a-v-val">125 V</span></div>
+                <input type="range" id="lab4a-v" min="60" max="230" step="5" value="125">
+              </div>
+              <div class="control-group">
+                <div class="control-row"><span>مقاومة السلك على التوالي ($R_s$):</span><span class="control-val" id="lab4a-rs-val">1.50 Ω</span></div>
+                <input type="range" id="lab4a-rs" min="0" max="10" step="0.25" value="1.5">
+              </div>
+              <div class="control-group">
+                <div class="control-row"><span>مقاومة المصباح ($R_1$):</span><span class="control-val" id="lab4a-r1-val">125 Ω</span></div>
+                <input type="range" id="lab4a-r1" min="25" max="200" step="5" value="125">
+              </div>
+              <div class="control-group">
+                <div class="control-row"><span>مقاومة المجفف ($R_2$):</span><span class="control-val" id="lab4a-r2-val">12 Ω</span></div>
+                <input type="range" id="lab4a-r2" min="8" max="60" step="1" value="12">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- المختبر 4ب: الملتيميتر الرقمي 3D (الأميتر والفولتميتر) -->
+        <div class="lab-shell">
+          <div class="lab-header">
+            <div>
+              <h3 style="margin:0;color:var(--cyan)"><span class="badge-3d-tag">3D</span> المختبر 4ب: الملتيميتر الرقمي — الأميتر والفولتميتر (ص 95)</h3>
+              <span style="font-size:0.84rem;color:var(--text-muted)">جرّب توصيل مجسّات الجهاز توالياً أو توازيّاً وشاهد شرارات الخطأ الفوري عند القصر!</span>
+            </div>
+          </div>
+          <div class="lab-layout">
+            <div>
+              <div class="lab-3d-toolbar">
+                <div class="cam-btn-row">
+                  <button type="button" class="cam-btn active" data-cam-lab4b="iso">🧊 منظور 3D</button>
+                  <button type="button" class="cam-btn" data-cam-lab4b="top">🗺️ علوي</button>
+                  <button type="button" class="cam-btn" data-cam-lab4b="orbit">🔄 دوران تلقائي</button>
+                </div>
+                <span style="font-size:0.76rem;color:var(--text-muted)">اسحب لتدوير جهاز الملتيميتر 3D</span>
+              </div>
+              <div class="sim-stage">
+                <canvas id="lab4b-canvas" class="sim-canvas" width="720" height="360"></canvas>
+              </div>
+            </div>
+            <div class="controls-panel">
+              <div class="control-group">
+                <label for="lab4b-meter" style="font-weight:700;font-size:0.88rem">اختر جهاز القياس:</label>
+                <select id="lab4b-meter" class="filter-select">
+                  <option value="ammeter">الأميتر (Ammeter)</option>
+                  <option value="voltmeter">الفولتميتر (Voltmeter)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="lab4b-conn" style="font-weight:700;font-size:0.88rem">طريقة التوصيل في الدائرة:</label>
+                <select id="lab4b-conn" class="filter-select">
+                  <option value="series">على التوالي (Series)</option>
+                  <option value="parallel">على التوازي (Parallel)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="lab4b-res" style="font-weight:700;font-size:0.88rem">المقاومة الداخلية للجهاز:</label>
+                <select id="lab4b-res" class="filter-select"></select>
+              </div>
+              <div id="lab4b-output"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           بنك الأسئلة (28 سؤالاً محلولاً)
+           ===================================================== -->
+      <section id="sec-qbank" class="page-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">28 مسألة وسؤالاً مفاهيمياً • حلول نموذجية بسط ومقام</span>
+            <h2 class="section-title">بنك الأسئلة التفاعلي</h2>
+            <p class="section-subtitle">أسئلة متدرجة الصعوبة (أساسي، تطبيقي، تحدي/تفكير ناقد) مأخوذة من الكتاب المدرسي ومراجع الفيزياء الأكاديمية ومطبَّقة على سياق الإمارات.</p>
+          </div>
+          <span class="pill cyan" id="qbank-count">28 سؤال</span>
+        </div>
+
+        <div class="filter-bar">
+          <input type="search" id="qbank-search" class="search-input" placeholder="🔍 ابحث في نص السؤال أو الحل (مثال: كيرشوف، منصهر، مجزئ)...">
+          <select id="qbank-lesson" class="filter-select" aria-label="تصفية حسب الدرس">
+            <option value="all">جميع الدروس</option>
+            <option value="1">الدرس 1: الدوائر البسيطة</option>
+            <option value="2">الدرس 2: تطبيقات الدوائر</option>
+          </select>
+          <select id="qbank-level" class="filter-select" aria-label="تصفية حسب المستوى">
+            <option value="all">جميع المستويات</option>
+            <option value="أساسي">أساسي</option>
+            <option value="تطبيقي">تطبيقي</option>
+            <option value="تحدي">تحدي / تفكير ناقد</option>
+          </select>
+        </div>
+
+        <div id="qbank-list"></div>
+      </section>
+
+      <!-- =====================================================
+           بنك تعاريف المصطلحات العلمية (20 مصطلحاً ثنائي اللغة)
+           ===================================================== -->
+      <section id="sec-glossary" class="page-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">ثنائي اللغة (عربي / English) • بطاقات قلابة تفاعلية</span>
+            <h2 class="section-title">بنك تعاريف المصطلحات العلمية</h2>
+            <p class="section-subtitle">اضغط على أي بطاقة لقلبها واستعراض التعريف الأكاديمي الدقيق والمثال التطبيقي في الحياة اليومية.</p>
+          </div>
+          <span class="pill emerald" id="glossary-count">20 مصطلح</span>
+        </div>
+
+        <div class="filter-bar">
+          <input type="search" id="glossary-search" class="search-input" placeholder="🔍 ابحث بالعربية أو الإنجليزية (مثال: Fuse، التوالي، GFCI)...">
+          <select id="glossary-lesson" class="filter-select" aria-label="تصفية حسب الدرس">
+            <option value="all">جميع الدروس</option>
+            <option value="1">الدرس 1: الدوائر البسيطة</option>
+            <option value="2">الدرس 2: تطبيقات الدوائر</option>
+          </select>
+          <button type="button" class="btn btn-outline btn-sm" id="glossary-view-toggle">📋 عرض كقائمة مفصلة</button>
+        </div>
+
+        <div id="glossary-grid" class="glossary-grid"></div>
+      </section>
+
+      <!-- =====================================================
+           اختبر نفسك لكل درس + شهادة الإنجاز
+           ===================================================== -->
+      <section id="sec-quiz" class="page-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">تقييم ذاتي محمي بالنزاهة العلمية + شهادة PNG رسمية</span>
+            <h2 class="section-title">اختبر نفسك وشهادة الإنجاز</h2>
+            <p class="section-subtitle">اختر اختبار الدرس الأول أو الدرس الثاني (10 أسئلة لكل اختبار). عند تحقيق 60% فأكثر تصدر لك شهادة إنجاز رسمية بشعار مدرسة المعارف وتوقيع مدرس المادة ومديرة المدرسة.</p>
+          </div>
+          <div class="lab-mode-tabs">
+            <button type="button" class="mode-btn active" data-quiz-select="q1">اختبار الدرس 1 (10 أسئلة)</button>
+            <button type="button" class="mode-btn" data-quiz-select="q2">اختبار الدرس 2 (10 أسئلة)</button>
+          </div>
+        </div>
+
+        <div id="quiz-container"></div>
+      </section>
+
+      <!-- =====================================================
+           الربط الرباعي والهوية والمصادر الأكاديمية
+           ===================================================== -->
+      <section id="sec-connect" class="page-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">التكامل المعرفي • رؤية الإمارات • القيم الوطنية</span>
+            <h2 class="section-title">الربط بالحياة والرياضيات وإنجازات الإمارات ومبادرة «بالميثاق نبلغ الآفاق»</h2>
+            <p class="section-subtitle">كيف تتحول قوانين التوالي والتوازي وكيرشوف من معادلات على السبورة إلى مشاريع طاقة شمسية وفضاء وحماية أرواح في دولة الإمارات العربية المتحدة.</p>
+          </div>
+        </div>
+
+        <div id="connections-grid" class="grid-2" style="margin-bottom:1.8rem"></div>
+
+        <!-- بطاقة تعريفية بالمبادرة والهولوغرام -->
+        <div class="card gold-border" style="text-align:center;margin-bottom:1.8rem">
+          <div class="holo-stage holo-stage--compact" style="margin-bottom:0.8rem">
+            <div class="holo-card">
+              <div class="holo-inner-frame">
+                <div class="holo-text-wrap">
+                  <span class="holo-layer holo-layer-3" aria-hidden="true">بالميثاق نبلغ الآفاق</span>
+                  <span class="holo-layer holo-layer-2" aria-hidden="true">بالميثاق نبلغ الآفاق</span>
+                  <span class="holo-layer holo-layer-1" aria-hidden="true">بالميثاق نبلغ الآفاق</span>
+                  <span class="holo-text-3d">بالميثاق نبلغ الآفاق</span>
+                </div>
+              </div>
+              <div class="holo-beam" aria-hidden="true"></div>
+            </div>
+          </div>
+          <h3 style="color:var(--gold-light)">ميثاق التميز العلمي في مدرسة المعارف حلقة ثالثة بنين</h3>
+          <p style="max-width:740px;margin:0 auto;color:var(--text-soft)">نلتزم في مختبراتنا ودروسنا بالأمانة العلمية، والسلامة الكهربائية، والعمل التكاملي، وإتقان الحسابات بدقة، وطموح لا يعرف المستحيل خدمةً لدولة الإمارات العربية المتحدة.</p>
+        </div>
+
+        <h3 style="color:var(--cyan);margin-bottom:0.85rem">📚 المصادر والمراجع العلمية الأكاديمية المعتمدة</h3>
+        <div id="references-list"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =========================================================
+       التذييل الرسمي
+       ========================================================= -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <div class="logo-frame" style="width:58px;height:58px">
+              <img src="assets/school-logo.jpg" alt="شعار مدرسة المعارف">
+            </div>
+            <div>
+              <div class="footer-title" style="margin:0;font-size:1.05rem">مدرسة المعارف حلقة ثالثة بنين</div>
+              <div style="font-size:0.84rem;color:#94a3b8">دولة الإمارات العربية المتحدة • «بالميثاق نبلغ الآفاق»</div>
+            </div>
+          </div>
+          <p style="margin-top:0.75rem;font-size:0.86rem;color:#94a3b8">منصة الفيزياء التفاعلية للصف الثاني عشر عام — وحدة دوائر التوالي والتوازي، مصمَّمة وفق المنهج الرسمي والمصادر الأكاديمية العالمية ومهيأة للنشر المباشر عبر GitHub Pages.</p>
+        </div>
+
+        <div>
+          <div class="footer-title">الإشراف والقيادة المدرسية</div>
+          <p style="margin:0.3rem 0;font-size:0.9rem">مدرس المادة: <strong style="color:#f2d28b">أ. هشام غنوم</strong></p>
+          <p style="margin:0.3rem 0;font-size:0.9rem">مديرة المدرسة: <strong style="color:#f2d28b">أ. نوال غريب</strong></p>
+          <p style="margin:0.5rem 0 0;font-size:0.82rem;color:#10b981">🛡️ محمي بسياسة أمان المحتوى (CSP) وحماية النزاهة العلمية</p>
+        </div>
+
+        <div>
+          <div class="footer-title">وصول سريع</div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem">
+            <button type="button" class="btn btn-outline btn-sm" style="color:#e2e8f0;border-color:rgba(255,255,255,0.2)" data-target="sec-lesson1">الدرس الأول</button>
+            <button type="button" class="btn btn-outline btn-sm" style="color:#e2e8f0;border-color:rgba(255,255,255,0.2)" data-target="sec-lesson2">الدرس الثاني</button>
+            <button type="button" class="btn btn-outline btn-sm" style="color:#e2e8f0;border-color:rgba(255,255,255,0.2)" data-target="sec-labs">المختبرات</button>
+            <button type="button" class="btn btn-outline btn-sm" style="color:#e2e8f0;border-color:rgba(255,255,255,0.2)" data-target="sec-quiz">الشهادة</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 مدرسة المعارف حلقة ثالثة بنين — جميع الحقوق العلمية محفوظة</span>
+        <span>مصادر أكاديمية معتمدة: الكتاب المدرسي (McGraw-Hill) • Serway &amp; Jewett • OpenStax • HyperPhysics • DEWA</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- حاوية الإشعارات الفورية -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- مكتبة KaTeX + Auto-render (مؤجلة مع بديل محلي مدمج) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- وحدات المنصة البرمجية -->
+  <script defer src="js/math-renderer.js"></script>
+  <script defer src="js/security-visitor.js"></script>
+  <script defer src="js/data-content.js"></script>
+  <script defer src="js/lab-3d-engine.js"></script>
+  <script defer src="js/sim-circuits.js"></script>
+  <script defer src="js/sim-applications.js"></script>
+  <script defer src="js/sim-virtual-lab.js"></script>
+  <script defer src="js/quiz-certificate.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
